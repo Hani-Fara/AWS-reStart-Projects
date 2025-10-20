@@ -1,0 +1,7 @@
+# My Word Counter Program
+
+text = input("Enter a sentence or paragraph:\n")
+words = text.split()
+word_count = len(words)
+
+print("Total word count:", word_count)
