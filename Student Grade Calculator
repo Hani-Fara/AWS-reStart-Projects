@@ -1,0 +1,33 @@
+#Student Grade Calculator
+num_students = int(input("How many students? "))
+
+results = []
+
+for i in range(num_students):
+    name = input(f"\nEnter name of student {i+1}: ")
+    marks = []
+    for j in range(1, 4):
+        mark = float(input(f"Enter mark for subject {j}: "))
+        marks.append(mark)
+    
+    total = sum(marks)
+    average = total / 3
+
+    if average >= 90:
+        grade = 'A'
+    elif average >= 80:
+        grade = 'B'
+    elif average >= 70:
+        grade = 'C'
+    elif average >= 60:
+        grade = 'D'
+    else:
+        grade = 'F'
+
+    results.append([name, total, round(average, 2), grade])
+
+# Display results
+print("\n{:<15} {:<10} {:<10} {:<5}".format("Name", "Total", "Average", "Grade"))
+print("-" * 45)
+for student in results:
+    print("{:<15} {:<10} {:<10} {:<5}".format(student[0], student[1], student[2], student[3]))
