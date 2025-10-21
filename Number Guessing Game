@@ -1,0 +1,25 @@
+import random
+
+def number_guessing_game():
+    target = random.randint(1, 100)
+    print("Guess the number between 1 and 100!")
+
+    while True:
+        try:
+            guess = int(input("Your guess: "))
+            if guess < 1 or guess > 100:
+                print("Please enter a number between 1 and 100.")
+                continue
+        except ValueError:
+            print("That's not a valid number. Try again.")
+            continue
+
+        if guess < target:
+            print("Too low! Try again.")
+        elif guess > target:
+            print("Too high! Try again.")
+        else:
+            print("Congratulations! You guessed it right.")
+            break
+
+number_guessing_game()
